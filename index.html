@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مفاجأة خاصة لآلاء 💜</title>
+    
+    <!-- Google Fonts: Tajawal & Amiri for elegant Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        deepPurple: '#120722',
+                        royalViolet: '#2d1254',
+                        softLavender: '#c084fc',
+                        warmGold: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base styling & dark royal purple radial background */
+        body {
+            background: radial-gradient(circle at top right, #2e1065 0%, #17082e 45%, #0b0317 100%);
+            color: #f3e8ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Background ambient orbs - strictly non-interactive */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none !important;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(147, 51, 234, 0.28);
+            top: -50px;
+            right: -50px;
+        }
+        .orb-2 {
+            width: 260px;
+            height: 260px;
+            background: rgba(236, 72, 153, 0.18);
+            bottom: 10%;
+            left: -60px;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 220px;
+            height: 220px;
+            background: rgba(251, 191, 36, 0.12);
+            top: 40%;
+            left: 30%;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, 35px) scale(1.1); }
+        }
+
+        /* Ensure background canvas never blocks touch/clicks */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none !important;
+            z-index: 1;
+        }
+
+        /* Main foreground container above all decorative layers */
+        main {
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Glassmorphism card styling */
+        .glass-panel {
+            background: rgba(34, 15, 66, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(216, 180, 254, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Step transitions */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .step-section.active {
+            display: flex;
+        }
+        .step-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Heartbeat & Shimmer Animations */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.18); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+            60% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #f3e8ff 0%, #fbbf24 35%, #f5d0fe 70%, #f3e8ff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* Glowing primary button */
+        .btn-glow {
+            background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+            transition: all 0.25s ease;
+            touch-action: manipulation;
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(192, 132, 252, 0.7);
+        }
+        .btn-glow:active {
+            transform: scale(0.97);
+        }
+
+        /* Gentle shake animation for invalid attempts */
+        @keyframes gentleWiggle {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .wiggle {
+            animation: gentleWiggle 0.45s ease-in-out;
+        }
+
+        /* Photo Album Frame & Orientation Fixes */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: radial-gradient(circle, #240c47 0%, #0f0420 100%);
+            border: 2px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(168, 85, 247, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .album-img {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Photo 1: rotated 90deg counter-clockwise to stand upright cleanly */
+        .rotate-photo-270 {
+            width: 320px;
+            height: 340px;
+            max-width: none;
+            transform: rotate(-90deg);
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        /* Photo 3: rotated 90deg clockwise to stand upright cleanly */
+        .rotate-photo-90 {
+            width: 320px;
+            height: 340px;
+            max-width: none;
+            transform: rotate(90deg);
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        /* Photo 2: already upright */
+        .normal-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* Keypad button styling - ultra responsive on mobile */
+        .keypad-btn {
+            position: relative;
+            z-index: 30;
+            background: rgba(88, 28, 135, 0.48);
+            border: 1px solid rgba(216, 180, 254, 0.32);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: all 0.12s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .keypad-btn:hover {
+            background: rgba(126, 34, 206, 0.68);
+            border-color: rgba(251, 191, 36, 0.55);
+        }
+        .keypad-btn:active {
+            transform: scale(0.92);
+            background: rgba(168, 85, 247, 0.85);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-purple-500 selection:text-white">
+
+    <!-- Ambient Background Orbs (pointer-events: none) -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Interactive Floating Stars & Hearts Canvas (pointer-events: none) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Progress Indicator (Top - Visible after unlocking passcode) -->
+    <header id="progressHeader" class="fixed top-4 left-0 right-0 z-30 flex justify-center px-4 transition-opacity duration-500 opacity-0 pointer-events-none">
+        <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-3 text-xs sm:text-sm text-purple-200">
+            <span id="stepLabel" class="font-medium">المرحلة 1 من 5</span>
+            <div class="flex gap-1.5">
+                <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-amber-300 transition-all duration-300"></span>
+                <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-purple-900/80 transition-all duration-300"></span>
+                <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-purple-900/80 transition-all duration-300"></span>
+                <span id="dot-4" class="w-2.5 h-2.5 rounded-full bg-purple-900/80 transition-all duration-300"></span>
+                <span id="dot-5" class="w-2.5 h-2.5 rounded-full bg-purple-900/80 transition-all duration-300"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md sm:max-w-lg mx-auto my-auto py-6">
+
+        <!-- ==================== STEP 0: PASSCODE LOCK SCREEN ==================== -->
+        <section id="step-0" class="step-section active visible flex-col items-center text-center">
+            <div id="passcodeCard" class="glass-panel w-full rounded-3xl p-6 sm:p-8 relative border border-amber-300/35">
+                
+                <!-- Glowing Golden Lock Icon -->
+                <div id="mainLockBadge" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3.5 rounded-full bg-gradient-to-tr from-purple-900/90 to-amber-500/20 border-2 border-amber-300/60 flex items-center justify-center shadow-[0_0_25px_rgba(251,191,36,0.3)] transition-all duration-500">
+                    <svg id="passLockClosed" class="w-8 h-8 sm:w-9 sm:h-9 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <svg id="passLockOpen" class="w-8 h-8 sm:w-9 sm:h-9 text-emerald-300 hidden scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold mb-1.5 gold-shimmer-text">
+                    هذا المكان مخصص لـ آلاء فقط 💜
+                </h1>
+                <p class="text-purple-200/90 text-xs sm:text-sm mb-4">
+                    أدخلي الرمز السري لفتح الهدية (من الأزرار أو الكيبورد)
+                </p>
+
+                <!-- Direct Keyboard Input + Visual Dots -->
+                <div class="max-w-[270px] mx-auto mb-2.5">
+                    <input
+                        id="passcodeInput"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="6"
+                        autocomplete="off"
+                        placeholder="• • • • • •"
+                        aria-label="الرمز السري"
+                        class="w-full py-3 px-4 rounded-2xl bg-purple-950/80 border-2 border-amber-300/45 focus:border-amber-300 focus:outline-none text-center text-2xl font-extrabold tracking-[0.35em] text-amber-200 placeholder-purple-400/50 shadow-inner transition-all"
+                    />
+                </div>
+
+                <!-- 6-Digit Dots Indicator -->
+                <div dir="ltr" class="flex justify-center gap-2.5 mb-2">
+                    <div id="pin-dot-0" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                    <div id="pin-dot-1" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                    <div id="pin-dot-2" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                    <div id="pin-dot-3" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                    <div id="pin-dot-4" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                    <div id="pin-dot-5" class="w-3 h-3 rounded-full border border-purple-300/60 bg-purple-950/60 transition-all duration-200"></div>
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="passcodeFeedback" class="min-h-[1.75rem] text-xs sm:text-sm font-bold text-rose-300 mb-3 transition-opacity duration-300 opacity-0">
+                    الرمز غير صحيح.. هذا المكان مخصص لآلاء فقط 💜
+                </div>
+
+                <!-- Interactive Numeric Keypad (LTR layout for standard numbers) -->
+                <div id="keypadGrid" dir="ltr" class="grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto mb-5">
+                    <button type="button" data-digit="1" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">1</button>
+                    <button type="button" data-digit="2" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">2</button>
+                    <button type="button" data-digit="3" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">3</button>
+                    <button type="button" data-digit="4" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">4</button>
+                    <button type="button" data-digit="5" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">5</button>
+                    <button type="button" data-digit="6" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">6</button>
+                    <button type="button" data-digit="7" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">7</button>
+                    <button type="button" data-digit="8" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">8</button>
+                    <button type="button" data-digit="9" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">9</button>
+                    <button type="button" id="clearPinBtn" class="keypad-btn py-3 rounded-2xl text-xs sm:text-sm font-bold text-purple-200 cursor-pointer">مسح</button>
+                    <button type="button" data-digit="0" class="keypad-btn py-3 rounded-2xl text-xl font-bold text-white cursor-pointer">0</button>
+                    <button type="button" id="backspacePinBtn" class="keypad-btn py-3 rounded-2xl text-lg font-bold text-amber-300 cursor-pointer">⌫</button>
+                </div>
+
+                <!-- Unlock Button -->
+                <button type="button" id="unlockSubmitBtn" class="btn-glow w-full py-3.5 px-6 rounded-2xl text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2 border border-amber-300/40 cursor-pointer">
+                    <span>فتح القفل</span>
+                    <span>✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 1: WELCOME ==================== -->
+        <section id="step-1" class="step-section flex-col items-center text-center">
+            <div class="glass-panel w-full rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-4 right-5 text-amber-300/70 text-xl animate-pulse">✨</div>
+                <div class="absolute bottom-4 left-5 text-purple-300/70 text-xl animate-pulse">💜</div>
+
+                <!-- Glowing Heart Icon -->
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-purple-700/60 to-fuchsia-500/40 border border-purple-300/30 flex items-center justify-center shadow-lg shadow-purple-900/50 animate-heartbeat">
+                    <svg class="w-10 h-10 text-purple-200 drop-shadow-[0_0_10px_rgba(216,180,254,0.8)]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-xs sm:text-sm font-medium mb-4">
+                    هدية مصممة خصيصاً إلج ✨
+                </span>
+
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 leading-snug gold-shimmer-text">
+                    أهلاً بيج يا آلاء في عالمج الخاص
+                </h2>
+
+                <p class="text-purple-100/90 text-base sm:text-lg leading-relaxed mb-8 font-normal">
+                    أكو مفاجأة حلوة تنتظرج بنهاية هذا الطريق.. بس حتى توصلين إلها، لازم تفتحين الأقفال خطوة بخطوة بقلبج الحلو. جاهزة؟
+                </p>
+
+                <button type="button" onclick="startJourney()" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-3 mx-auto cursor-pointer border border-purple-300/30">
+                    <span>ابدأي الرحلة</span>
+                    <span class="text-xl">✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 2: THE PUZZLE / LOCK ==================== -->
+        <section id="step-2" class="step-section flex-col items-center text-center">
+            <div id="puzzleCard" class="glass-panel w-full rounded-3xl p-7 sm:p-9 relative">
+                <!-- Lock Visual -->
+                <div id="lockContainer" class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-purple-950/80 border border-amber-300/40 flex items-center justify-center shadow-inner transition-all duration-500">
+                    <svg id="lockClosedIcon" class="w-10 h-10 text-amber-300 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <svg id="lockOpenIcon" class="w-10 h-10 text-emerald-300 hidden scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-amber-200 mb-3">
+                    لغز صغير لفتح القفل 🔐
+                </h2>
+
+                <p class="text-purple-100 text-base sm:text-lg leading-relaxed mb-6 bg-purple-950/40 p-4 rounded-2xl border border-purple-400/20">
+                    "شنو أكثر صفة تميزج وتخلي يومي أجمل وأهدأ بمجرد التفكير بيج؟"
+                </p>
+
+                <!-- Options -->
+                <div class="flex flex-col gap-3.5 text-right">
+                    <button type="button" onclick="checkRiddle(this, 'smile')" class="riddle-btn w-full p-4 rounded-2xl bg-purple-900/40 hover:bg-purple-800/60 border border-purple-400/25 text-purple-100 font-medium text-base sm:text-lg transition-all flex items-center justify-between cursor-pointer">
+                        <span>🌸 ضحكتج الحلوة</span>
+                        <span class="text-purple-300/60 text-sm">اختيار</span>
+                    </button>
+
+                    <button type="button" onclick="checkRiddle(this, 'kindness')" class="riddle-btn w-full p-4 rounded-2xl bg-purple-900/40 hover:bg-purple-800/60 border border-purple-400/25 text-purple-100 font-medium text-base sm:text-lg transition-all flex items-center justify-between cursor-pointer">
+                        <span>✨ طيبة قلبج وحنيتج</span>
+                        <span class="text-purple-300/60 text-sm">اختيار</span>
+                    </button>
+
+                    <button type="button" onclick="checkRiddle(this, 'all')" class="riddle-btn w-full p-4 rounded-2xl bg-purple-900/40 hover:bg-purple-800/60 border border-purple-400/25 text-purple-100 font-medium text-base sm:text-lg transition-all flex items-center justify-between cursor-pointer">
+                        <span>💜 كل ما سبق وأكثر</span>
+                        <span class="text-purple-300/60 text-sm">اختيار</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Feedback Message Box -->
+                <div id="riddleFeedback" class="mt-5 min-h-[2.5rem] flex items-center justify-center text-sm sm:text-base font-medium text-amber-200 transition-all opacity-0">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 3: DISCOVERY CARDS ==================== -->
+        <section id="step-3" class="step-section flex-col items-center text-center">
+            <div class="w-full">
+                <div class="mb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-2">
+                        اكتشفي الأسرار الثلاثة ✨
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1.5">
+                        3 أشياء تخليج غير عن الكل
+                    </h2>
+                    <p class="text-purple-200/85 text-sm sm:text-base">
+                        اضغطي على كل بطاقة حتى تكشفين شنو مكتوب بداخلها 💜
+                    </p>
+                </div>
+
+                <!-- 3 Flip Cards Grid -->
+                <div class="grid grid-cols-1 gap-3.5 mb-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="flip-card h-36 sm:h-40 perspective-1000 cursor-pointer" onclick="flipCard(this, 0)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-panel flex flex-col items-center justify-center p-5 border-2 border-dashed border-purple-400/40 hover:border-amber-300/60 transition-colors">
+                                <span class="text-3xl mb-1.5">🔮</span>
+                                <span class="font-bold text-lg text-purple-100">البطاقة الأولى</span>
+                                <span class="text-xs text-purple-300 mt-1">اضغطي للفتح ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-purple-800/95 to-indigo-950/95 border border-amber-300/50 p-5 flex flex-col items-center justify-center shadow-xl">
+                                <span class="text-amber-300 text-xs font-bold mb-1">أجمل ما فيج ✨</span>
+                                <p class="text-white font-bold text-base sm:text-lg leading-relaxed">
+                                    "قلبج الطيب وروحج الحلوة اللي تنور أي مكان وتزرع بيه الراحة."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card h-36 sm:h-40 perspective-1000 cursor-pointer" onclick="flipCard(this, 1)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-panel flex flex-col items-center justify-center p-5 border-2 border-dashed border-purple-400/40 hover:border-amber-300/60 transition-colors">
+                                <span class="text-3xl mb-1.5">🦋</span>
+                                <span class="font-bold text-lg text-purple-100">البطاقة الثانية</span>
+                                <span class="text-xs text-purple-300 mt-1">اضغطي للفتح ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-fuchsia-900/95 to-purple-950/95 border border-amber-300/50 p-5 flex flex-col items-center justify-center shadow-xl">
+                                <span class="text-amber-300 text-xs font-bold mb-1">أكثر شيء أحبه 🌸</span>
+                                <p class="text-white font-bold text-base sm:text-lg leading-relaxed">
+                                    "طريقتج بالكلام وضحكتج اللي تنسيني كل تعب اليوم بثواني."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card h-36 sm:h-40 perspective-1000 cursor-pointer" onclick="flipCard(this, 2)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-panel flex flex-col items-center justify-center p-5 border-2 border-dashed border-purple-400/40 hover:border-amber-300/60 transition-colors">
+                                <span class="text-3xl mb-1.5">💫</span>
+                                <span class="font-bold text-lg text-purple-100">البطاقة الثالثة</span>
+                                <span class="text-xs text-purple-300 mt-1">اضغطي للفتح ✨</span>
+                            </div>
+                            <div class="flip-card-back bg-gradient-to-br from-violet-900/95 to-purple-950/95 border border-amber-300/50 p-5 flex flex-col items-center justify-center shadow-xl">
+                                <span class="text-amber-300 text-xs font-bold mb-1">أمنيتي الدائمة 💜</span>
+                                <p class="text-white font-bold text-base sm:text-lg leading-relaxed">
+                                    "أن تبقين دائماً بخير وسعادة، وتبقى هالابتسامة مرسومة على وجهج وياي."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Unlock Album Button (Appears after all 3 cards flipped) -->
+                <div id="albumUnlockWrapper" class="transition-all duration-700 opacity-0 pointer-events-none transform translate-y-4">
+                    <button type="button" onclick="goToStep(4)" class="btn-glow w-full py-4 px-6 rounded-2xl text-white font-extrabold text-lg flex items-center justify-center gap-2 border border-amber-300/50 shadow-2xl cursor-pointer">
+                        <span>افتحي ألبوم ذكرياتنا</span>
+                        <span class="text-2xl">✨</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 4: PHOTO MEMORIES ALBUM ==================== -->
+        <section id="step-4" class="step-section flex-col items-center text-center">
+            <div class="glass-panel w-full rounded-3xl p-5 sm:p-7 border border-amber-300/35 relative">
+                
+                <!-- Header & Counter -->
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/25 border border-purple-300/30 text-amber-200 text-xs font-bold">
+                        <span>✨ أجمل اللقطات</span>
+                    </span>
+                    <span id="photoCounter" dir="ltr" class="px-3 py-1 rounded-full bg-purple-950/80 border border-amber-300/40 text-amber-300 text-xs font-extrabold">
+                        1 / 3
+                    </span>
+                </div>
+
+                <h2 class="text-2xl font-bold text-white mb-4">
+                    ألبوم ذكريات آلاء 💜
+                </h2>
+
+                <!-- Photo Display Frame -->
+                <div class="photo-frame mb-4">
+                    <img id="albumImage" src="" alt="صورة آلاء" class="album-img">
+                </div>
+
+                <!-- Romantic Caption Box -->
+                <div class="bg-purple-950/60 border border-purple-300/20 rounded-2xl p-4 mb-5 min-h-[5.25rem] flex items-center justify-center">
+                    <p id="albumCaption" class="text-purple-50 font-bold text-base sm:text-lg leading-relaxed transition-opacity duration-300">
+                    </p>
+                </div>
+
+                <!-- Album Navigation Controls -->
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <button type="button" id="prevPhotoBtn" onclick="changePhoto(-1)" class="flex-1 py-3 px-4 rounded-xl bg-purple-900/50 hover:bg-purple-800/70 border border-purple-400/30 text-purple-100 font-bold text-sm sm:text-base transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>→</span>
+                        <span>السابق</span>
+                    </button>
+
+                    <!-- Dots Indicator -->
+                    <div class="flex gap-2">
+                        <span id="pdot-0" class="w-2.5 h-2.5 rounded-full bg-amber-300 transition-all"></span>
+                        <span id="pdot-1" class="w-2.5 h-2.5 rounded-full bg-purple-800 transition-all"></span>
+                        <span id="pdot-2" class="w-2.5 h-2.5 rounded-full bg-purple-800 transition-all"></span>
+                    </div>
+
+                    <button type="button" id="nextPhotoBtn" onclick="changePhoto(1)" class="flex-1 py-3 px-4 rounded-xl bg-purple-700/70 hover:bg-purple-600/80 border border-amber-300/40 text-white font-bold text-sm sm:text-base transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>التالي</span>
+                        <span>←</span>
+                    </button>
+                </div>
+
+                <!-- Final Surprise Unlock Button (Revealed when reaching Photo 3) -->
+                <div id="finalSurpriseWrapper" class="transition-all duration-700 opacity-0 pointer-events-none max-h-0 overflow-hidden">
+                    <button type="button" onclick="goToStep(5)" class="btn-glow w-full mt-2 py-4 px-6 rounded-2xl text-white font-extrabold text-lg flex items-center justify-center gap-2 border border-amber-300/60 shadow-2xl cursor-pointer">
+                        <span>المفاجأة الأخيرة</span>
+                        <span class="text-2xl">🎁</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== STEP 5: FINAL SURPRISE LETTER ==================== -->
+        <section id="step-5" class="step-section flex-col items-center text-center">
+            <div class="glass-panel w-full rounded-3xl p-6 sm:p-9 border-2 border-amber-300/40 relative overflow-hidden">
+                
+                <!-- Top Crown Emblem -->
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400/20 to-purple-500/30 border border-amber-300/50 mb-4 animate-heartbeat">
+                    <span class="text-3xl">👑</span>
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold gold-shimmer-text mb-2">
+                    إلى جميلتي آلاء 💜
+                </h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-300/70 to-transparent mx-auto mb-6"></div>
+
+                <!-- Romantic Love Letter -->
+                <div class="text-right space-y-4 text-purple-50/95 text-base sm:text-lg leading-loose bg-purple-950/45 p-5 sm:p-6 rounded-2xl border border-purple-300/15 shadow-inner">
+                    <p>
+                        سويت هالمكان الصغير وقفلته برمز خاص بيج وحدج، بس حتى أگولج شگد إنتِ غالية ومميزة بحياتي.
+                    </p>
+                    <p>
+                        وجودج مو مجرد صدفة حلوة، وجودج هو الأمان والراحة والضحكة اللي تطلع من القلب. كل تفصيلة بيج، صوتج، عيونج، وحتى أبسط سوالفج تخليني أحس إني محظوظ بوجود إنسانة مثلج.
+                    </p>
+                    <p class="font-bold text-amber-200">
+                        أحبج هواي يا آلاء، وأتمنى أكون دائماً السبب بابتسامتج وفرحة قلبج.. اليوم وكل يوم. 💜✨
+                    </p>
+                </div>
+
+                <!-- Interactive Smile Button -->
+                <div class="mt-7">
+                    <button type="button" id="smileBtn" onclick="triggerSmileCelebration()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-700 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-lg shadow-lg shadow-purple-900/60 border border-purple-200/40 transition-all transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                        <span>اضغطي هنا إذا ابتسمتي</span>
+                        <span class="text-xl">😊</span>
+                    </button>
+                </div>
+
+                <!-- Closing Sweet Message -->
+                <div id="closingMessage" class="mt-5 overflow-hidden max-h-0 opacity-0 transition-all duration-700">
+                    <div class="p-4 rounded-2xl bg-amber-400/15 border border-amber-300/40 text-amber-100 font-bold text-base sm:text-lg">
+                        فديت هالابتسامة اللي تسوى الدنيا وما بيها! ربي يديمج إلي يا آلاء 💜✨
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. إعدادات الرمز السري وصور آلاء الثلاث بالروابط المباشرة
+         * =========================================================================
+         */
+        const SECRET_PASSCODE = "295683";
+
+        const albumData = [
+            {
+                src: "https://i.postimg.cc/CnsfrFKd/80CDA6BE-C5F0-4BA1-8158-7AFA448484D3.jpg",
+                fallback: "https://placehold.co/600x800/2e1065/fde68a?text=Alaa+1+%F0%9F%8C%BC",
+                caption: "يا أحلى وردة تفتح بقلبي كل يوم 💜✨",
+                rotate: "270"
+            },
+            {
+                src: "https://i.postimg.cc/Cngq4Zwz/618AEDCC-BC3A-4B04-882B-2DEDA0B4195C.jpg",
+                fallback: "https://placehold.co/600x800/3b0764/f3e8ff?text=Alaa+2+%F0%9F%92%9C",
+                caption: "عيونك وابتسامتك هم سر سعادتي وراحتي 🌸",
+                rotate: "0"
+            },
+            {
+                src: "https://i.postimg.cc/N2krCg0F/7E6B5207-8A2E-45D5-8D86-4AFA9755DFA5.jpg",
+                fallback: "https://placehold.co/600x800/1e1b4b/fbbf24?text=Alaa+3+%E2%9C%A8",
+                caption: "كل تفصيلة بيج حلوة وتنحب من القلب 👑💜",
+                rotate: "90"
+            }
+        ];
+
+        /**
+         * =========================================================================
+         * 2. المؤثرات الصوتية الناعمة باستخدام Web Audio API
+         * =========================================================================
+         */
+        let audioCtx = null;
+        function playChime(freqs = [523.25, 659.25, 783.99], duration = 0.45) {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const now = audioCtx.currentTime;
+                freqs.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + duration);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + duration + 0.05);
+                });
+            } catch (e) {
+                // تجاهل في حال حظر الصوت
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 3. منطق شاشة القفل بالرمز السري (295683) - دعم اللمس والكيبورد المباشر
+         * =========================================================================
+         */
+        let enteredPin = "";
+        let isUnlocked = false;
+        const passcodeInputEl = document.getElementById('passcodeInput');
+
+        function syncPinUI() {
+            passcodeInputEl.value = enteredPin;
+            for (let i = 0; i < 6; i++) {
+                const dot = document.getElementById(`pin-dot-${i}`);
+                if (i < enteredPin.length) {
+                    dot.classList.remove('bg-purple-950/60', 'border-purple-300/60');
+                    dot.classList.add('bg-amber-300', 'border-amber-200', 'scale-125', 'shadow-[0_0_10px_#fbbf24]');
+                } else {
+                    dot.classList.add('bg-purple-950/60', 'border-purple-300/60');
+                    dot.classList.remove('bg-amber-300', 'border-amber-200', 'scale-125', 'shadow-[0_0_10px_#fbbf24]');
+                }
+            }
+        }
+
+        function handleDigitAdd(digit) {
+            if (isUnlocked) return;
+            if (enteredPin.length < 6) {
+                enteredPin += digit;
+                playChime([600 + enteredPin.length * 40], 0.14);
+                syncPinUI();
+                document.getElementById('passcodeFeedback').classList.add('opacity-0');
+
+                if (enteredPin.length === 6) {
+                    setTimeout(verifyPasscode, 220);
+                }
+            }
+        }
+
+        function handleBackspace() {
+            if (isUnlocked || enteredPin.length === 0) return;
+            enteredPin = enteredPin.slice(0, -1);
+            playChime([420], 0.12);
+            syncPinUI();
+            document.getElementById('passcodeFeedback').classList.add('opacity-0');
+        }
+
+        function handleClear() {
+            if (isUnlocked) return;
+            enteredPin = "";
+            playChime([350], 0.15);
+            syncPinUI();
+            document.getElementById('passcodeFeedback').classList.add('opacity-0');
+        }
+
+        // ربط أزرار لوحة الأرقام بشكل مباشر ومضمون للموبايل والكمبيوتر
+        document.querySelectorAll('#keypadGrid [data-digit]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const digit = btn.getAttribute('data-digit');
+                handleDigitAdd(digit);
+            });
+        });
+
+        document.getElementById('clearPinBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            handleClear();
+        });
+
+        document.getElementById('backspacePinBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            handleBackspace();
+        });
+
+        document.getElementById('unlockSubmitBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            verifyPasscode();
+        });
+
+        // دعم الكتابة المباشرة داخل حقل الإدخال (من كيبورد الهاتف أو الكمبيوتر)
+        passcodeInputEl.addEventListener('input', (e) => {
+            if (isUnlocked) return;
+            const cleaned = e.target.value.replace(/\D/g, '').slice(0, 6);
+            enteredPin = cleaned;
+            syncPinUI();
+            document.getElementById('passcodeFeedback').classList.add('opacity-0');
+
+            if (enteredPin.length === 6) {
+                setTimeout(verifyPasscode, 220);
+            }
+        });
+
+        passcodeInputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyPasscode();
+            }
+        });
+
+        function verifyPasscode() {
+            if (isUnlocked) return;
+            const feedback = document.getElementById('passcodeFeedback');
+            const card = document.getElementById('passcodeCard');
+
+            if (enteredPin === SECRET_PASSCODE) {
+                isUnlocked = true;
+                passcodeInputEl.blur();
+                playChime([523.25, 659.25, 783.99, 1046.50], 0.6);
+
+                document.getElementById('passLockClosed').classList.add('hidden');
+                document.getElementById('passLockOpen').classList.remove('hidden');
+                const badge = document.getElementById('mainLockBadge');
+                badge.classList.remove('border-amber-300/60');
+                badge.classList.add('border-emerald-400', 'bg-emerald-900/40', 'scale-110');
+
+                feedback.textContent = "أهلاً بيج يا آلاء 💜 انفتح القفل!";
+                feedback.classList.remove('opacity-0', 'text-rose-300');
+                feedback.classList.add('opacity-100', 'text-emerald-300');
+
+                burstParticles(window.innerWidth / 2, window.innerHeight / 2, 40);
+
+                setTimeout(() => {
+                    goToStep(1);
+                }, 1000);
+            } else {
+                playChime([240, 200], 0.25);
+                card.classList.remove('wiggle');
+                void card.offsetWidth;
+                card.classList.add('wiggle');
+
+                feedback.textContent = "الرمز غير صحيح.. هذا المكان مخصص لآلاء فقط 💜";
+                feedback.classList.remove('opacity-0', 'text-emerald-300');
+                feedback.classList.add('opacity-100', 'text-rose-300');
+
+                setTimeout(() => {
+                    enteredPin = "";
+                    syncPinUI();
+                }, 550);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 4. التنقل بين المراحل (1 إلى 5)
+         * =========================================================================
+         */
+        let currentStep = 0;
+        const flippedCards = [false, false, false];
+        let riddleSolved = false;
+
+        function startJourney() {
+            playChime([523.25, 659.25, 783.99, 987.77]);
+            burstParticles(window.innerWidth / 2, window.innerHeight / 2, 25);
+            goToStep(2);
+        }
+
+        function goToStep(stepNumber) {
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${stepNumber}`);
+            const header = document.getElementById('progressHeader');
+
+            if (stepNumber >= 1) {
+                header.classList.remove('opacity-0', 'pointer-events-none');
+            }
+
+            document.getElementById('stepLabel').textContent = `المرحلة ${stepNumber} من 5`;
+            for (let i = 1; i <= 5; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i <= stepNumber) {
+                    dot.classList.remove('bg-purple-900/80');
+                    dot.classList.add('bg-amber-300', 'scale-110');
+                } else {
+                    dot.classList.add('bg-purple-900/80');
+                    dot.classList.remove('bg-amber-300', 'scale-110');
+                }
+            }
+
+            currentEl.classList.remove('visible');
+            setTimeout(() => {
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                void nextEl.offsetWidth;
+                nextEl.classList.add('visible');
+                currentStep = stepNumber;
+
+                if (stepNumber === 4) {
+                    renderAlbumPhoto(0);
+                }
+
+                if (stepNumber === 5) {
+                    playChime([523.25, 659.25, 783.99, 987.77, 1046.50], 0.7);
+                    launchCelebrationShower();
+                }
+            }, 380);
+        }
+
+        /**
+         * =========================================================================
+         * 5. منطق اللغز (المرحلة 2)
+         * =========================================================================
+         */
+        function checkRiddle(btnElement, choice) {
+            if (riddleSolved) return;
+
+            const feedback = document.getElementById('riddleFeedback');
+            const lockClosed = document.getElementById('lockClosedIcon');
+            const lockOpen = document.getElementById('lockOpenIcon');
+            const lockContainer = document.getElementById('lockContainer');
+
+            document.querySelectorAll('.riddle-btn').forEach(b => {
+                b.classList.remove('border-amber-300', 'bg-purple-700/70');
+            });
+            btnElement.classList.add('border-amber-300', 'bg-purple-700/70');
+
+            if (choice === 'all') {
+                riddleSolved = true;
+                playChime([659.25, 830.61, 987.77, 1318.51]);
+                
+                lockClosed.classList.add('hidden');
+                lockOpen.classList.remove('hidden');
+                lockContainer.classList.remove('border-amber-300/40');
+                lockContainer.classList.add('border-emerald-400', 'bg-emerald-950/50', 'scale-110');
+
+                feedback.textContent = "إجابة مثالية! فعلاً كل شي بيج هو سر سعادتي 💜 جاري فتح القفل...";
+                feedback.classList.remove('opacity-0', 'text-amber-200');
+                feedback.classList.add('opacity-100', 'text-emerald-300');
+
+                const rect = lockContainer.getBoundingClientRect();
+                burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
+
+                setTimeout(() => {
+                    goToStep(3);
+                }, 1500);
+            } else {
+                playChime([440, 523.25], 0.2);
+                const card = document.getElementById('puzzleCard');
+                card.classList.remove('wiggle');
+                void card.offsetWidth;
+                card.classList.add('wiggle');
+
+                if (choice === 'smile') {
+                    feedback.textContent = "ضحكتج أكيد تسحرني، بس أكو اختيار أشمل يجمع كلشي حلو بيج 😉💜";
+                } else {
+                    feedback.textContent = "طيبة قلبج تجنن أكيد، بس اختاري الجواب اللي يجمع كل صفاتج الحلوة ✨";
+                }
+                feedback.classList.remove('opacity-0');
+                feedback.classList.add('opacity-100', 'text-amber-200');
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 6. منطق بطاقات الاكتشاف الـ 3 (المرحلة 3)
+         * =========================================================================
+         */
+        function flipCard(cardElement, index) {
+            if (!flippedCards[index]) {
+                flippedCards[index] = true;
+                cardElement.classList.add('flipped');
+                
+                const notesMap = [
+                    [523.25, 659.25],
+                    [587.33, 739.99],
+                    [659.25, 830.61, 987.77]
+                ];
+                playChime(notesMap[index]);
+
+                const rect = cardElement.getBoundingClientRect();
+                burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 20);
+
+                if (flippedCards.every(Boolean)) {
+                    setTimeout(() => {
+                        const unlockWrapper = document.getElementById('albumUnlockWrapper');
+                        unlockWrapper.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        unlockWrapper.classList.add('opacity-100', 'translate-y-0');
+                    }, 450);
+                }
+            } else {
+                cardElement.classList.toggle('flipped');
+                playChime([783.99], 0.15);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 7. منطق ألبوم الذكريات بصور آلاء الثلاث (المرحلة 4)
+         * =========================================================================
+         */
+        let currentPhotoIndex = 0;
+        let seenLastPhoto = false;
+
+        function renderAlbumPhoto(index) {
+            currentPhotoIndex = index;
+            const item = albumData[index];
+            const imgEl = document.getElementById('albumImage');
+            const captionEl = document.getElementById('albumCaption');
+            const counterEl = document.getElementById('photoCounter');
+
+            counterEl.textContent = `${index + 1} / ${albumData.length}`;
+            for (let i = 0; i < albumData.length; i++) {
+                const pdot = document.getElementById(`pdot-${i}`);
+                if (i === index) {
+                    pdot.classList.remove('bg-purple-800');
+                    pdot.classList.add('bg-amber-300', 'scale-125');
+                } else {
+                    pdot.classList.add('bg-purple-800');
+                    pdot.classList.remove('bg-amber-300', 'scale-125');
+                }
+            }
+
+            imgEl.style.opacity = '0';
+            captionEl.style.opacity = '0';
+
+            setTimeout(() => {
+                imgEl.src = item.src;
+                imgEl.onerror = function() {
+                    this.onerror = null;
+                    this.src = item.fallback;
+                };
+
+                // ضبط اتجاه الصورة لتظهر معتدلة بشكل مثالي داخل الإطار
+                if (item.rotate === "270") {
+                    imgEl.className = 'album-img rotate-photo-270';
+                } else if (item.rotate === "90") {
+                    imgEl.className = 'album-img rotate-photo-90';
+                } else {
+                    imgEl.className = 'album-img normal-photo';
+                }
+
+                captionEl.textContent = item.caption;
+                imgEl.style.opacity = '1';
+                captionEl.style.opacity = '1';
+            }, 180);
+
+            document.getElementById('prevPhotoBtn').disabled = (index === 0);
+            const nextBtn = document.getElementById('nextPhotoBtn');
+            if (index === albumData.length - 1) {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-35', 'pointer-events-none');
+                
+                if (!seenLastPhoto) {
+                    seenLastPhoto = true;
+                    burstParticles(window.innerWidth / 2, window.innerHeight / 2, 25);
+                }
+                const finalWrapper = document.getElementById('finalSurpriseWrapper');
+                finalWrapper.classList.remove('opacity-0', 'pointer-events-none', 'max-h-0');
+                finalWrapper.classList.add('opacity-100', 'max-h-24');
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-35', 'pointer-events-none');
+            }
+        }
+
+        function changePhoto(delta) {
+            const nextIdx = currentPhotoIndex + delta;
+            if (nextIdx >= 0 && nextIdx < albumData.length) {
+                playChime([587.33, 783.99], 0.25);
+                renderAlbumPhoto(nextIdx);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 8. الاحتفال النهائي (المرحلة 5)
+         * =========================================================================
+         */
+        function triggerSmileCelebration() {
+            playChime([523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51], 0.65);
+            const closing = document.getElementById('closingMessage');
+            closing.classList.remove('max-h-0', 'opacity-0');
+            closing.classList.add('max-h-40', 'opacity-100');
+
+            const btn = document.getElementById('smileBtn');
+            btn.innerHTML = '<span>أحلى ابتسامة بالكون كله</span> <span class="text-xl">🥰💜</span>';
+            
+            launchCelebrationShower();
+        }
+
+        /**
+         * =========================================================================
+         * 9. نظام النجوم والقلوب المتطايرة في الخلفية (Canvas - non-blocking)
+         * =========================================================================
+         */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let ambientStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initAmbientStars() {
+            ambientStars = [];
+            const count = Math.min(45, Math.floor((canvas.width * canvas.height) / 18000));
+            for (let i = 0; i < count; i++) {
+                ambientStars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.8,
+                    alpha: Math.random() * 0.6 + 0.2,
+                    speedY: -(Math.random() * 0.25 + 0.08),
+                    twinkleSpeed: Math.random() * 0.02 + 0.005,
+                    color: Math.random() > 0.3 ? '#d8b4fe' : '#fde68a'
+                });
+            }
+        }
+        initAmbientStars();
+
+        function drawHeart(x, y, size, color, alpha, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function burstParticles(x, y, count = 25) {
+            const colors = ['#c084fc', '#e879f9', '#fbbf24', '#f472b6', '#a855f7'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: Math.random() * 14 + 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    rotation: (Math.random() - 0.5) * 0.8,
+                    rotSpeed: (Math.random() - 0.5) * 0.04,
+                    isHeart: Math.random() > 0.25
+                });
+            }
+        }
+
+        function launchCelebrationShower() {
+            const colors = ['#c084fc', '#f0abfc', '#fbbf24', '#f43f5e', '#d8b4fe'];
+            for (let i = 0; i < 65; i++) {
+                setTimeout(() => {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: canvas.height + 20,
+                        vx: (Math.random() - 0.5) * 2.5,
+                        vy: -(Math.random() * 4 + 2.5),
+                        size: Math.random() * 16 + 12,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.007 + 0.005,
+                        rotation: (Math.random() - 0.5) * 0.6,
+                        rotSpeed: (Math.random() - 0.5) * 0.03,
+                        isHeart: true
+                    });
+                }, i * 35);
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ambientStars.forEach(star => {
+                star.y += star.speedY;
+                star.alpha += star.twinkleSpeed;
+                if (star.alpha > 0.85 || star.alpha < 0.15) star.twinkleSpeed *= -1;
+                if (star.y < -10) {
+                    star.y = canvas.height + 10;
+                    star.x = Math.random() * canvas.width;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, star.alpha));
+                ctx.fillStyle = star.color;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.03;
+                p.rotation += p.rotSpeed;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                if (p.isHeart) {
+                    drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size / 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function() {
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
